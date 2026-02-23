@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy 34th, Captain! ⚓</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pacifico&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #0d2244;
+    --ocean: #1a4a7a;
+    --wave: #2196c4;
+    --foam: #7ed8f6;
+    --gold: #f5c842;
+    --coral: #ff6b4a;
+    --white: #f0f8ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── STARS ── */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0%   { opacity: .2; transform: scale(1); }
+    100% { opacity: 1;  transform: scale(1.4); }
+  }
+
+  /* ── OCEAN WAVES ── */
+  .ocean-bg {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 260px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .wave-layer {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+  }
+  .wave-layer svg {
+    width: 100%;
+    height: 100%;
+  }
+  .w1 { animation: waveMove 7s linear infinite; opacity: .9; }
+  .w2 { animation: waveMove 10s linear infinite reverse; opacity: .5; }
+  .w3 { animation: waveMove 14s linear infinite; opacity: .3; }
+
+  @keyframes waveMove {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .ship-emoji {
+    font-size: 7rem;
+    animation: sailFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 30px rgba(33,150,196,.6));
+    display: block;
+    margin-bottom: .5rem;
+  }
+  @keyframes sailFloat {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-20px) rotate(2deg); }
+  }
+
+  .subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--foam);
+    margin-bottom: .4rem;
+    opacity: 0;
+    animation: fadeUp .6s .3s forwards;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    line-height: .95;
+    color: var(--gold);
+    text-shadow: 0 0 60px rgba(245,200,66,.4), 6px 6px 0 var(--coral);
+    opacity: 0;
+    animation: fadeUp .7s .5s forwards;
+  }
+
+  .name-line {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    color: var(--foam);
+    margin-top: .5rem;
+    opacity: 0;
+    animation: fadeUp .7s .7s forwards;
+  }
+
+  .age-badge {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    padding: .25rem 1.2rem;
+    border-radius: 999px;
+    margin-top: 1rem;
+    transform: rotate(-3deg);
+    box-shadow: 4px 4px 0 #b33a20;
+    opacity: 0;
+    animation: fadeUp .7s .9s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .highlight-msg {
+    margin-top: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    letter-spacing: .12em;
+    color: var(--navy);
+    background: linear-gradient(120deg, var(--gold) 0%, var(--coral) 100%);
+    padding: .5rem 2rem;
+    border-radius: 999px;
+    box-shadow: 0 0 40px rgba(245,200,66,.5), 0 6px 0 #b33a20;
+    transform: rotate(-1.5deg);
+    opacity: 0;
+    animation: fadeUp .7s 1.1s forwards, glowPulse 2s 1.8s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 40px rgba(245,200,66,.5), 0 6px 0 #b33a20; }
+    50%      { box-shadow: 0 0 80px rgba(245,200,66,.9), 0 6px 0 #b33a20; }
+  }
+
+  /* ── PHOTO ── */
+  .photo-section {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem 2rem 0;
+  }
+  .photo-frame {
+    position: relative;
+    display: inline-block;
+  }
+  .photo-frame img {
+    width: 300px;
+    max-width: 90vw;
+    border-radius: 1.5rem;
+    border: 4px solid var(--gold);
+    box-shadow: 0 0 40px rgba(245,200,66,.4), 0 20px 60px rgba(0,0,0,.5);
+    display: block;
+    transform: rotate(-1.5deg);
+    transition: transform .3s;
+  }
+  .photo-frame:hover img { transform: rotate(0deg) scale(1.03); }
+  .photo-frame::after {
+    content: '⚓';
+    position: absolute;
+    bottom: -18px;
+    right: -18px;
+    font-size: 2.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.5));
+  }
+  .photo-caption {
+    font-family: 'Pacifico', cursive;
+    font-size: 1rem;
+    color: var(--foam);
+    margin-top: 1.5rem;
+    text-align: center;
+    opacity: .8;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: .8rem;
+    letter-spacing: .2em;
+    color: var(--foam);
+    opacity: .5;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(8px); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  /* ── CARDS ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .card {
+    background: rgba(13,34,68,.8);
+    border: 1px solid rgba(126,216,246,.2);
+    border-radius: 1.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 20px 60px rgba(33,150,196,.3);
+  }
+  .card .icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+  .card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: .5rem;
+  }
+  .card p { font-size: .9rem; color: var(--foam); opacity: .85; line-height: 1.6; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--white);
+    text-align: center;
+    line-height: 1;
+  }
+  .section-title span { color: var(--coral); }
+
+  /* ── FUN FACTS ── */
+  .facts {
+    list-style: none;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .facts li {
+    background: rgba(26,74,122,.5);
+    border-left: 4px solid var(--gold);
+    border-radius: .75rem;
+    padding: 1.25rem 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    backdrop-filter: blur(6px);
+    transition: transform .25s;
+  }
+  .facts li:hover { transform: translateX(8px); }
+  .facts li strong { color: var(--gold); }
+
+  /* ── TOAST SECTION ── */
+  .toast-box {
+    margin-top: 3rem;
+    background: linear-gradient(135deg, rgba(245,200,66,.1), rgba(255,107,74,.1));
+    border: 1px solid rgba(245,200,66,.3);
+    border-radius: 2rem;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .toast-box::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, var(--gold), var(--coral), var(--wave));
+    z-index: -1;
+    opacity: .3;
+    animation: glowBorder 3s linear infinite;
+    background-size: 300% 300%;
+  }
+  @keyframes glowBorder {
+    0%,100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+  .toast-box blockquote {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--gold);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .toast-box cite {
+    font-size: .85rem;
+    color: var(--foam);
+    letter-spacing: .15em;
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  /* ── ANCHOR DIVIDER ── */
+  .divider {
+    text-align: center;
+    font-size: 2rem;
+    margin: 2rem 0;
+    opacity: .4;
+    animation: spin 8s linear infinite;
+    display: inline-block;
+    width: 100%;
+  }
+  @keyframes spin {
+    0%   { letter-spacing: .1em; }
+    50%  { letter-spacing: .5em; }
+    100% { letter-spacing: .1em; }
+  }
+
+  /* ── CONFETTI BUTTON ── */
+  .confetti-btn {
+    display: inline-block;
+    margin-top: 2rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: .1em;
+    padding: .8rem 2.5rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #b39a2e;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .confetti-btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #b39a2e; }
+  .confetti-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 #b39a2e; }
+
+  /* ── CONFETTI PARTICLES ── */
+  .confetti-particle {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(600px) rotate(720deg); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    font-size: .8rem;
+    color: rgba(126,216,246,.4);
+    letter-spacing: .1em;
+    padding-bottom: 220px;
+  }
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- OCEAN WAVES -->
+<div class="ocean-bg">
+  <div class="wave-layer w3">
+    <svg viewBox="0 0 1200 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,200 C150,260 350,120 600,180 C850,240 1050,100 1200,160 L1200,260 L0,260 Z" fill="#0a1628"/>
+    </svg>
+  </div>
+  <div class="wave-layer w2">
+    <svg viewBox="0 0 1200 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,180 C200,240 400,100 600,160 C800,220 1000,80 1200,140 L1200,260 L0,260 Z" fill="#0d2244" opacity=".8"/>
+    </svg>
+  </div>
+  <div class="wave-layer w1">
+    <svg viewBox="0 0 1200 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,160 C250,220 450,80 700,140 C900,190 1100,60 1200,120 L1200,260 L0,260 Z" fill="#1a4a7a" opacity=".6"/>
+    </svg>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="ship-emoji">🚢</span>
+  <p class="subtitle">Ahoy! A very special transmission from Muan</p>
+  <h1>Happy<br>Birthday</h1>
+  <p class="name-line">Dongh Cin aka DC ⚓</p>
+  <div class="age-badge">34 Years Young</div>
+  <div class="highlight-msg">🎉 Happy Birthday USian! 🎉</div>
+  <p class="scroll-hint">↓ scroll down ↓</p>
+</div>
+
+<!-- SECTION 1: ABOUT YOUR BRO -->
+<section>
+  <h2 class="section-title">Why You're <span>Legendary</span></h2>
+  <div class="cards">
+    <div class="card">
+      <span class="icon">⚓</span>
+      <h3>Salty & Wise</h3>
+      <p>You've navigated more storms than most people have had hot dinners. That's not experience — that's a superpower.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🗺️</span>
+      <h3>World Explorer</h3>
+      <p>You've been to ports that most people can't even find on Google Maps. Basically a real-life Indiana Jones, but cooler.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🌊</span>
+      <h3>Ocean Whisperer</h3>
+      <p>The sea respects you. Or at least, it lets you float on it — which is basically the same thing, right?</p>
+    </div>
+    <div class="card">
+      <span class="icon">💪</span>
+      <h3>Big Brother</h3>
+      <p>The only person who could throw Muan overboard AND fish them back out. Best DC on either land or sea.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">⚓ ⚓ ⚓</div>
+
+<!-- SECTION 2: FUN FACTS -->
+<section>
+  <h2 class="section-title"><span>34</span> Things That Happened Since You Were Born</h2>
+  <ul class="facts">
+    <li>🌍 You've probably circled the globe more times than most satellites.</li>
+    <li>🐟 You've eaten fresh fish in places where the fish didn't even know it was famous yet.</li>
+    <li>⭐ You've navigated by actual stars — which is objectively the most cinematic thing a person can do.</li>
+    <li>📡 You've fixed things on a ship in the middle of nowhere. MacGyver is intimidated.</li>
+    <li>🌅 You've witnessed 34 years of the most breathtaking sunrises from the middle of the ocean, while the rest of us were asleep and drooling on our pillows.</li>
+    <li>👊 You survived having <strong>Muan</strong> as a sibling. Honestly, that's the most heroic one on this list.</li>
+  </ul>
+</section>
+
+<div class="divider">🌊 🌊 🌊</div>
+
+<!-- SECTION 3: TOAST -->
+<section style="text-align:center;">
+  <h2 class="section-title">A <span>Toast</span> for the Captain</h2>
+  <div class="toast-box">
+    <blockquote>
+      "May your seas be calm, your coffee be hot, and your WiFi on the ship be just good enough to get this message."
+    </blockquote>
+    <cite>— Muan 🤙</cite>
+  </div>
+
+  <div style="margin-top:4rem;">
+    <p style="font-size:1rem; color:var(--foam); margin-bottom:.5rem;">Hit the button. You deserve it, Captain. 🎉</p>
+    <button class="confetti-btn" onclick="launchConfetti()">🎊 CELEBRATE! 🎊</button>
+  </div>
+</section>
+
+<footer>
+  ⚓ From Muan, with love · Happy 34th DC · Fair winds & following seas ⚓
+</footer>
+
+<script>
+  // Generate stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + .5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*70}%;
+      animation-delay:${Math.random()*4}s;
+      animation-duration:${2+Math.random()*3}s;
+    `;
+    starsContainer.appendChild(s);
+  }
+
+  // Confetti
+  function launchConfetti() {
+    const colors = ['#f5c842','#ff6b4a','#7ed8f6','#fff','#2196c4','#ff9f43'];
+    for (let i = 0; i < 120; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-particle';
+      const size = 8 + Math.random()*10;
+      p.style.cssText = `
+        left:${Math.random()*100}vw;
+        top:${-10 + Math.random()*-20}px;
+        width:${size}px; height:${size}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        border-radius:${Math.random()>.5?'50%':'2px'};
+        animation-duration:${1.5+Math.random()*2}s;
+        animation-delay:${Math.random()*.8}s;
+      `;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+    }
+  }
+</script>
+</body>
+</html>
